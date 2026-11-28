@@ -1834,3 +1834,19 @@ The user's notes on Eclogues 6 and 7 went in overnight, then Virgil release 4 op
 **Advanced settings on the Georgics (same release).** Scansion and readings now cover all 14 Georgics excerpts. `tools/build_scansion.js` maps *georgica-i..iv* to hypotactic's geo1..4 and accepts semihiatus; two verses missing from hypotactic (I.332, IV.563) were settled by hand. New engine rules in `js/scansion.js`: Greek *eu* and intervocalic *i*, *per-iuria*, *obiectam*, compounds of *luo*/*ruo*, *fluviorum*, *quamvis*, *adsuesce*, and a caesura allowed inside a synaloepha when no clean one exists. `js/scansion-data.js` regenerated: 833/833 verses agree, Eclogue data unchanged. Cache `?v=286`.
 
 **Progress:** App at **v2.1.4**, bank 744. Virgil releases 1-4 and 7 are done (Bucolica 30, Georgica 14), with scansion live on every Virgil excerpt. Release 5 (Georgics II and the Book III proem, *amor* and winter) is next.
+
+---
+
+## 2026-11-28
+
+*(End-of-day log, 23:55.)*
+
+A refinement day for the Advanced settings: two follow-ups to v2.1.4 made the accentual and quantitative readings of Virgil's hexameters more faithful to how the verse is actually spoken.
+
+**v2.1.4 follow-up -- caesuras in the readings (11:29, `ba98319`).** Both reading panels now mark the pauses computed for the Latin (‖ for the main caesura, | for a secondary one, with their names shown on hover), and both explanatory notes now say where to pause. Changes in `js/advanced.js`, `css/styles.css` and the strings in `js/i18n.js`. Cache `?v=287`.
+
+**v2.1.4 follow-up -- synaloephas mark only the dropped vowel (17:01, `956be3a`).** An elided syllable used to be marked whole, as if *que* or *cum* vanished. Now only the final vowel or vowel + m is red in the Latin and struck through in the readings (*atqu-e*, *curs-um*, *mal-um hoc*), and the consonants before it are read with the next word. Prodelision before *est*/*es* (*causa est*, *certum est*) drops the e of *est* instead, and the word keeps its vowel with the merged syllable's ictus and length. New logic in `js/scansion.js` and `js/advanced.js`. Cache `?v=288`.
+
+Both follow-ups stay inside v2.1.4, with CHANGELOG, PROGRESS and the cache strings on every page updated.
+
+**Progress:** App at **v2.1.4**, bank 744, cache `?v=288`. Virgil releases 1-4 and 7 are done (Bucolica 30, Georgica 14), with scansion, caesuras and the corrected synaloephas live on every Virgil excerpt. Release 5 (Georgics II and the Book III proem, *amor* and winter) is next.
