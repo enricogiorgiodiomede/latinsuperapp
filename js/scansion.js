@@ -348,9 +348,31 @@
     return p.pre + v.charAt(0) + v.charAt(0).toLowerCase() + v.slice(1) + p.post;
   }
 
+  // ---- 6. What a synaloepha drops ------------------------------------------------------
+  // In an elision only the final vowel (or vowel + m) goes: atqu(e) audacibus,
+  // curs(um) atque, and h does not stop it: mal(um) hoc. Before est / es it is the
+  // other way round (prodelision): causa (e)st, certum (e)st, the e of est is lost.
+  // prodelision(parsed, codes, g): true when the elided syllable g is followed by est/es.
+  function prodelision(parsed, codes, g) {
+    var s = parsed.sylls[g];
+    if (!s || codes.charAt(g) !== 'E' || !s.last) return false;
+    var nw = parsed.words[s.wi + 1];
+    return !!nw && /^es(t)?$/i.test(nw.word);
+  }
+  // The dropped letters of syllable g, as [start, end] inside its word, or null.
+  function droppedLetters(parsed, codes, g) {
+    var s = parsed.sylls[g];
+    if (!s || !s.info.nuc) return null;
+    if (codes.charAt(g) === 'E') return prodelision(parsed, codes, g) ? null : [s.info.nuc[0], s.info.e];
+    if (s.k === 0 && g > 0 && prodelision(parsed, codes, g - 1)) return [s.info.nuc[0], s.info.nuc[1]];
+    return null;
+  }
+
   root.Scansion = {
     syllabify: syllabify,
     parseVerse: parseVerse,
+    prodelision: prodelision,
+    droppedLetters: droppedLetters,
     hexFeet: hexFeet,
     caesurae: caesurae,
     readingParts: readingParts,

@@ -859,7 +859,7 @@ blockquote {
 
 /* synaloephas */
 .sc-tie { display: none; }
-.sc-syn-on .sc-syl.syn { color: #c0262d; font-weight: 600; }
+.sc-syn-on .syn-drop { color: #c0262d; font-weight: 600; } /* only the letters a synaloepha drops */
 .sc-syn-on .sc-tie { display: inline; color: #c0262d; font-weight: 700; margin: 0 -0.05em; }
 
 /* the readings */

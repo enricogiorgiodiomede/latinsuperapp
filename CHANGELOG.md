@@ -50,6 +50,16 @@ Book IV 7). Advanced settings extended to every Georgics excerpt. Cache `?v=286`
   with the same hover names, after the word (and before the tie when the pause falls in a synaloepha).
   `renderReading` in `js/advanced.js`; `.rd-caes` in `css/styles.css`; both reading notes (EN + IT) say where to pause.
 
+### Follow-up (2026-11-28, no version bump, cache `?v=288`): synaloephas drop only the vowel (+ m)
+- The user's report: an elided syllable was marked whole (red in the Latin, struck through in the readings), as if
+  *que* or *cum* vanished entirely. Now only the dropped letters are marked, from the nucleus to the end of the
+  syllable (*atqu-e*, *curs-um*, *equid-em*; *h* does not block it: *mal-um hoc*), and the onset is still read with
+  the next word. **Prodelision** before *est*/*es* (11 cases in the scanned verses: *causa est*, *certum est*,
+  *me est*...): the word keeps its vowel and takes over the merged syllable's ictus and length, and the *e* of *est*
+  is the dropped letter. New in `js/scansion.js`: `prodelision()` and `droppedLetters()`; used by `renderVerse` and
+  `renderReading` in `js/advanced.js`; `.syn-drop` replaces `.sc-syl.syn`; the synaloepha hint, legend and both
+  reading notes (EN + IT) explain it.
+
 ### Verification
 - verify 596/0 (7/7 new); check_verses 116/0; check_numbering 286/0; check_metres 295/295; lint_markdown,
   lint_register, lint_ablatives 0; check_context 0 for 2.1.4; lint_translations: only the 4 older flags.

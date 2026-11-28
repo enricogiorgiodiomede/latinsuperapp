@@ -100,9 +100,13 @@
         else cls.push(code === 'L' ? 'q-L' : 'q-S');
         if (f) cls.push('ft-' + f.type, 'ft-n' + (f.n % 2));
         if (barBefore[g]) cls.push('ft-start');
-        // synaloepha: the elided syllable and the one it melts into
-        if (code === 'E' || (g > 0 && v.codes.charAt(g - 1) === 'E' && k === 0)) cls.push('syn');
-        html += '<span class="' + cls.join(' ') + '">' + esc(w.slice(s.s, s.e)) + '</span>';
+        // synaloepha: only the letters that are not pronounced go red, the final vowel
+        // or vowel + m (atqu-e, curs-um), or the e of est in a prodelision (causa e-st)
+        var drop = global.Scansion.droppedLetters(v.parsed, v.codes, g);
+        var inner = drop
+          ? esc(w.slice(s.s, drop[0])) + '<span class="syn-drop">' + esc(w.slice(drop[0], drop[1])) + '</span>' + esc(w.slice(drop[1], s.e))
+          : esc(w.slice(s.s, s.e));
+        html += '<span class="' + cls.join(' ') + '">' + inner + '</span>';
         if (k === tok.sylls.length - 1) {
           if (caesAfter[g]) pendingCaes = caesAfter[g];
           if (code === 'E') pendingSyn = true;
@@ -149,14 +153,26 @@
         var code = v.codes.charAt(g);
         var p = global.Scansion.readingParts(w, s, tok.sylls.consLetters || []);
         var txt;
-        if (code === 'E') {
-          txt = '<s class="rd-elided">' + esc(p.pre + p.v + p.post) + '</s>';
-          if (k === tok.sylls.length - 1) tie = true;
+        var prod = global.Scansion.prodelision(v.parsed, v.codes, g);
+        var drop = global.Scansion.droppedLetters(v.parsed, v.codes, g);
+        // the beat and the length a syllable carries; in a prodelision (causa est)
+        // the word's own vowel is kept and takes over those of the merged syllable
+        var effCode = prod ? v.codes.charAt(g + 1) : code;
+        var effFirst = prod ? (fi[g + 1] && fi[g + 1].first) : (fi[g] && fi[g].first);
+        if (drop && code === 'E') {
+          // an elision: the consonants before the vowel are still read (atqu-e, curs-um)
+          txt = esc(p.pre) + '<s class="rd-elided">' + esc(p.v + p.post) + '</s>';
+        } else if (drop) {
+          // the e of est after a prodelision: causa-(e)st
+          txt = esc(p.pre) + '<s class="rd-elided">' + esc(p.v) + '</s>' + esc(p.post);
+        } else if (effCode === 'E') {
+          txt = esc(p.pre + p.v + p.post);
         } else if (kind === 'accent') {
-          txt = fi[g] && fi[g].first ? '<b class="rd-ictus">' + esc(global.Scansion.stressText(p)) + '</b>' : esc(p.pre + p.v + p.post);
+          txt = effFirst ? '<b class="rd-ictus">' + esc(global.Scansion.stressText(p)) + '</b>' : esc(p.pre + p.v + p.post);
         } else {
-          txt = code === 'L' ? '<span class="rd-long">' + esc(global.Scansion.longText(p)) + '</span>' : esc(p.pre + p.v + p.post);
+          txt = effCode === 'L' ? '<span class="rd-long">' + esc(global.Scansion.longText(p)) + '</span>' : esc(p.pre + p.v + p.post);
         }
+        if (code === 'E' && k === tok.sylls.length - 1) tie = true;
         parts.push(txt);
         if (k === tok.sylls.length - 1 && caesAfter[g]) caes = caesAfter[g];
         g++;
