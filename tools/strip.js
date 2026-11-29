@@ -52,6 +52,10 @@ function stripHtml(html) {
 // "12." style markers Pro Milone uses all removed.
 function normalise(text) {
   return text
+    // Macrons are vowel lengths, not text: the Latin Library prints Aeneid I.1-33
+    // with them and the app prints none (v2.1.5). Only the macron goes; a
+    // diaeresis (poeëtae, aëria) is kept.
+    .normalize('NFD').replace(/̄/g, '').normalize('NFC')
     .replace(/\s+/g, ' ')
     // Caesar and Hirtius carry the standard editorial SUBSECTION numbers as
     // `**1.**`, bold so they cannot be read as numerals in the sentence. The

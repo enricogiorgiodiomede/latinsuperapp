@@ -841,7 +841,8 @@ blockquote {
 .sc-syl-on .sc-syl.q-E { color: var(--gray); }
 .sc-syl-on .sc-syl.ft-D { background: rgba(58, 90, 120, 0.13); }
 .sc-syl-on .sc-syl.ft-S { background: rgba(184, 137, 59, 0.22); }
-.sc-syl-on .sc-syl.ft-F { background: rgba(110, 99, 88, 0.14); }
+.sc-syl-on .sc-syl.ft-F,
+.sc-syl-on .sc-syl.ft-P { background: rgba(110, 99, 88, 0.14); } /* P: the incomplete foot of a half-line (v2.1.5) */
 .sc-syl-on .sc-syl.ft-start { border-left: 1px dashed rgba(43, 38, 34, 0.5); padding-left: 2px; }
 
 /* caesurae */

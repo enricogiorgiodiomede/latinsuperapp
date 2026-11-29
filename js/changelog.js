@@ -12,6 +12,47 @@
 
   var VERSIONS = [
     {
+      v: '2.1.5', date: '29/11/2026', time: '00:00', tz: 'CET',
+      en: {
+        added: [
+          'THE AENEID BEGINS! "Arma virumque cano": six new excerpts from Book I take you from the most famous opening in Latin to Dido\'s first words to Aeneas. The Aeneid gets forty excerpts in the end. Its books are covered unevenly on purpose: Books V, VIII, X and XI are not weak, just less memorable than I, II, IV, VI, IX and XII, which carry the great episodes, so a book with one excerpt is not an oversight.',
+          'ARMA VIRUMQUE CANO: the whole story in seven lines, and a question for the Muse: can the gods really hold so much anger?',
+          'URBS ANTIQUA FUIT: why Juno hates the Trojans. Carthage, Paris\'s judgement, Ganymede, and the line that closes the proem, "So great a labour it was to found the Roman people".',
+          'THE STORM: the winds burst out of their mountain, night falls at noon, and our first sight of Aeneas is a man who wishes he had died at Troy.',
+          'IMPERIUM SINE FINE: Jupiter smiles at his weeping daughter and tells her the future: Lavinium, Alba Longa, the twins and the wolf, and an empire without end.',
+          'SUNT LACRIMAE RERUM: in Carthage Aeneas finds the Trojan War painted on a temple wall, and weeps.',
+          'NON IGNARA MALI: Dido welcomes the Trojans. She too has suffered, and suffering has taught her to help: the first words of a love story that will end in fire.',
+          'ADVANCED SETTINGS ON THE AENEID: syllables, feet, caesuras, synaloephas and both readings on every Aeneid excerpt, including two oddities of an unfinished poem: a line that spills over into the next one (Aeneid I.448) and a half-line that stops after three feet (Aeneid III.661).'
+        ],
+        changed: [
+          'The Aeneid now has two books in its menu, Book I and Book III.',
+          'Two parentheses that the source sets between dashes (Aeneid I.25-28 and I.268) are printed between brackets, as in the Eclogues.'
+        ],
+        deleted: [
+          'Nothing was deleted.'
+        ]
+      },
+      it: {
+        added: [
+          'COMINCIA L\'ENEIDE! "Arma virumque cano": sei nuovi estratti dal libro I vi portano dall\'attacco più famoso della letteratura latina alle prime parole di Didone a Enea. Alla fine l\'Eneide avrà quaranta estratti. I suoi libri sono coperti in modo diseguale di proposito: i libri V, VIII, X e XI non sono deboli, solo meno memorabili di I, II, IV, VI, IX e XII, che contengono i grandi episodi, quindi un libro con un solo estratto non è una svista.',
+          'ARMA VIRUMQUE CANO: tutta la storia in sette versi, e una domanda alla Musa: possono davvero gli dèi provare tanta ira?',
+          'URBS ANTIQUA FUIT: perché Giunone odia i Troiani. Cartagine, il giudizio di Paride, Ganimede, e il verso che chiude il proemio, "Tanto grande fatica era fondare la stirpe romana".',
+          'LA TEMPESTA: i venti escono dal loro monte, cala la notte in pieno giorno, e la prima immagine di Enea è un uomo che vorrebbe essere morto a Troia.',
+          'IMPERIUM SINE FINE: Giove sorride alla figlia in lacrime e le racconta il futuro: Lavinio, Alba Longa, i gemelli e la lupa, e un impero senza fine.',
+          'SUNT LACRIMAE RERUM: a Cartagine Enea trova la guerra di Troia dipinta sulla parete di un tempio, e piange.',
+          'NON IGNARA MALI: Didone accoglie i Troiani. Anche lei ha sofferto, e la sofferenza le ha insegnato ad aiutare: le prime parole di una storia d\'amore che finirà nel fuoco.',
+          'IMPOSTAZIONI AVANZATE SULL\'ENEIDE: sillabe, piedi, cesure, sinalefi ed entrambe le letture su ogni estratto dell\'Eneide, comprese due stranezze di un poema incompiuto: un verso che trabocca nel successivo (Eneide I.448) e un mezzo verso che si ferma dopo tre piedi (Eneide III.661).'
+        ],
+        changed: [
+          'L\'Eneide ha ora due libri nel suo menu, il libro I e il libro III.',
+          'Due parentesi che la fonte chiude tra lineette (Eneide I.25-28 e I.268) sono stampate tra parentesi, come nelle Bucoliche.'
+        ],
+        deleted: [
+          'Non è stato eliminato nulla.'
+        ]
+      }
+    },
+    {
       v: '2.1.4', date: '25/11/2026', time: '16:15', tz: 'CET',
       en: {
         added: [

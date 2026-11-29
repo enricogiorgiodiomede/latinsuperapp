@@ -167,6 +167,20 @@ Theocritus *Id.* 7 (Athos and Rhodope). **Advanced settings extended to all 14 G
 SETTINGS below: geo1..geo4 pages, new rules, 2 OVERRIDES, the elision-caesura fallback). **Next: R5 = Georgics II
 (136-157, 158-176, 323-345, 458-474, 475-494, 513-540) + III (1-22, 242-263, 349-370)**; fetch geo2, geo3 first.
 
+**v2.1.5 record ("Release 8" brought forward, 29/11/2026; the user: "RED ALERT", the Aeneid needed now, no time for
+their notes): AENEID I, 6.** vv. 1-11, 12-33, 81-101, 254-282 (plan 254-279: v. 279 ends on *Quin aspera Iuno,*),
+441-465, 613-630. Aeneis 7 (I 6, III 1). **Polydorus (Aen. III.22-48), planned for R8, was NOT included** (the user
+asked for Book I): add it with a later Aeneid release. The Latin Library's aen1 is MACRONISED for vv. 1-33: macrons
+stripped from the passages; strip.js normalise() and check_verses ignore U+0304. Emends: dashes -> brackets at
+I.24-28 (three pairs: *Argis--*, *(necdum etiam causae*, *honores).*) and I.268. check_context: a reference written
+"*De Divinatione* I.40-41" is read as dangling; write "quoted by Cicero in *De Divinatione*". The uneven-books
+statement went into the What's New (EN + IT). Cross-links written in: Ecl. 6.1-12 (the refused kings and battles),
+Sallust Cat. 10 (Carthage), Odyssey V (Odysseus's macarism), Georg. I.311-334 (the storm), Ennius Annales I (Ilia),
+Suetonius Aug. 40 (*gentem togatam*), Catullus 64 vv. 50-70 (ekphrasis) and vv. 132-153 (Ariadne/Dido), the proem's
+*iactatus* vs Dido's *iactatam*, Hannibal (Dido's curse, Book IV). **Scansion:** aen1/aen3 pages; Aen. I.448 is
+HYPERMETRIC (OVERRIDE, *-que* E); Aen. III.661 is a HALF-LINE (engine: < 12 syllables = partial feet, type P, no
+caesurae); new rules listed in CHANGELOG [2.1.5]. 970/970.
+
 **OWED, LATER (the user, 25/11/2026): Eclogues 2, 6, 7 and 8 are "undercooked" at two excerpts each; give each AT
 LEAST ONE MORE excerpt.** Do it together with the notes top-up (the user's notes on Ecl. 8, 9, 10 are still to
 come). That takes the Bucolica from 30 to at least 34 (the plan's 100 becomes at least 104 unless the user says

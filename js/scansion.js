@@ -34,15 +34,19 @@
   // Words where u after l/r before a vowel is a vowel (vo-lu-it), not v.
   var LU_VOWEL = /^(uol|vol|mal|nol|mer|col|al|val|dol|tim|hor)u(i|it|isti|imus|istis|erunt|ere|eram|erat|isse|isset|issem)$/;
   // ae / oe that are NOT diphthongs.
-  var NOT_DIPH = /^(poe[mt]|coe[gior]|phaeth|danae|pasipha[eë]|aeri[aeiou])/;
+  var NOT_DIPH = /^(poe[mt]|coe[gior]|phaeth|danae|pasipha[eë]|aeri[aeiou]|simoe|aen(?:us|a|um|i|o|is|os|as|ae)$)/; // v2.1.5: Si-mo-en-tis; a-e-nis (bronze), not Aeneas
   // Words where eu / ui is one syllable.
   var EU_DIPH = /^(heu|eheu|ceu|neu|seu|orpheus|orpheu|peleus|theseus|nereus|tereus|prometheus)$/;
   // Greek eu at the start of a word is one syllable (Eu-ry-di-ce, Eu-phra-tes, Eu-me-ni-des),
   // but not in the forms of is / eo (e-um, e-unt, e-un-dem); also Deu-ca-li-on (v2.1.4).
   var EU_NOT_INITIAL = /^eu(m|n[dt][a-z]*)$/;
-  var EU_INNER = /^deucal/;
+  var EU_INNER = /^(deucal|teucr)/;
   // Synizesis: two vowels read as one syllable in these words: [word, index of the first vowel].
-  var SYNIZ = [[/^dein/, 1], [/^proin/, 2], [/^deer/, 1], [/^orphe[io]$/, 4], [/^reic/, 1], [/^scio$/, 2], [/^eodemque$/, 0], [/^fluuior|^fluvior/, 4]];
+  var SYNIZ = [[/^dein/, 1], [/^proin/, 2], [/^deer/, 1], [/^orphe[io]$/, 4], [/^reic/, 1], [/^scio$/, 2], [/^eodemque$/, 0], [/^fluuior|^fluvior/, 4], [/^dehinc$/, 1, 3]];
+  // (v2.1.5: Aen. I.256 dehinc in one syllable; a third number is the length of
+  // the merged stretch, h included.)
+  // A vowel i read as a consonant (consonantalisation): Aen. I.2 La-vin-ja-que. [word, index]
+  var CONS_I = [[/^laviniaque$/, 5]];
   // (eodem is e-o-dem in Georg. I.483, but eo-dem-que in Ecl. 8.81; fluviorum is flu-vio-rum.)
   var UI_DIPH = /^(cui|huic)$/;
   // Monosyllabic prepositions never take a caesura after them (they lean on their noun).
@@ -65,7 +69,7 @@
       if (isVowelChar(c)) {
         var syn = null;
         SYNIZ.forEach(function (p) { if (p[1] === i && p[0].test(lw)) syn = p; });
-        if (syn) { out.push({ t: 'V', s: i, e: i + 2, diph: 'syn' }); i += 2; continue; }
+        if (syn) { var sl = syn[2] || 2; out.push({ t: 'V', s: i, e: i + sl, diph: 'syn' }); i += sl; continue; }
         // Consonantal i / u?
         if (c === 'i' || c === 'u') {
           var pv = prevUnit();
@@ -75,12 +79,13 @@
           if (c === 'i') {
             if (i === 0 && nextIsV && !INITIAL_I_VOWEL.test(lw)) cons = true;
             else if (prevIsV && nextIsV && !GREEK_I.test(lw)) cons = true;
+            else if (CONS_I.some(function (p) { return p[1] === i && p[0].test(lw); })) cons = true;
             else if (i > 0 && nextIsV && PREFIX_I.test(lw) && i === PREFIX_I.exec(lw)[1].length) cons = true;
           } else {
             if (nx === 'u') {
               // "uu": initial -> v+u; followed by a vowel -> u+v; else -> v+u after l/r or a vowel
               if (isVowelChar(nx2)) cons = prevIsV; // uuae = u-vae, nouus, fluuius // nouus: o-u(v)-u ; fluuius: l-u-u(v)-i
-              else cons = i === 0 || prevIsV || (pv && /[lr]/.test(lw.charAt(i - 1))); // uultus, seruus
+              else cons = i === 0 || prevIsV || (pv && /[lr]/.test(lw.charAt(i - 1)) && isVowelChar(lw.charAt(i - 2))); // uultus, seruus; but ru-unt, flu-unt (v2.1.5)
             } else if (i === 0 && nextIsV) cons = true;
             else if (prevIsV && nextIsV) cons = true;
             else if (nextIsV && /[lr]/.test(lw.charAt(i - 1)) && isVowelChar(lw.charAt(i - 2)) && (!LU_VOWEL.test(lw) || /^[uv]oluere$/.test(lw)) && !LU_COMPOUND.test(lw)) cons = true; // sil-va, ar-va, vol-ve-re; not flu-ant, me-ru-it, di-lu-it
@@ -96,7 +101,8 @@
         // Diphthongs
         var two = c + nx;
         if ((two === 'ae' || two === 'oe') && !NOT_DIPH.test(lw)) { out.push({ t: 'V', s: i, e: i + 2, diph: two }); i += 2; continue; }
-        if (two === 'au' && !isVowelChar(nx2)) { out.push({ t: 'V', s: i, e: i + 2, diph: two }); i += 2; continue; }
+        // not Da-na-um (v2.1.5)
+        if (two === 'au' && !isVowelChar(nx2) && lw.slice(i) !== 'aum') { out.push({ t: 'V', s: i, e: i + 2, diph: two }); i += 2; continue; }
         if (two === 'eu' && (EU_DIPH.test(lw) || (i === 0 && !EU_NOT_INITIAL.test(lw) && !isVowelChar(nx2)) || (i === 1 && EU_INNER.test(lw)))) { out.push({ t: 'V', s: i, e: i + 2, diph: two }); i += 2; continue; }
         if (two === 'ui' && UI_DIPH.test(lw)) { out.push({ t: 'V', s: i, e: i + 2, diph: two }); i += 2; continue; }
         out.push({ t: 'V', s: i, e: i + 1 });
@@ -243,10 +249,16 @@
     for (var i = 0; i < codes.length; i++) if (codes.charAt(i) !== 'E') live.push(i);
     var feet = [];
     var p = 0;
+    // A full hexameter has at least 12 syllables. A shorter line is one of the
+    // Aeneid's unfinished half-lines (solamenque mali, Aen. III.661): it is read
+    // as whole feet as far as they go, then the incomplete one ('P'), v2.1.5.
+    var half = live.length < 12;
     for (var f = 0; f < 6; f++) {
-      if (p >= live.length) return null;
+      if (p >= live.length) return half && feet.length ? feet : null;
       var a = live[p];
       if (codes.charAt(a) !== 'L') return null;
+      if (half && p + 1 >= live.length) { feet.push({ type: 'P', sylls: [a] }); return feet; }
+      if (half && codes.charAt(live[p + 1]) === 'S' && p + 2 >= live.length) { feet.push({ type: 'P', sylls: [a, live[p + 1]] }); return feet; }
       if (f === 5) {
         if (p + 2 !== live.length) return null;
         feet.push({ type: 'F', sylls: [a, live[p + 1]] });
@@ -267,7 +279,7 @@
   }
 
   function caesurae(parsed, codes, feet) {
-    if (!feet) return [];
+    if (!feet || feet.length < 6) return []; // no caesurae marked in a half-line
     var sylls = parsed.sylls;
     // word end after syllable index g (a non-elided syllable that is the last of
     // its word), or at an elision (the elided syllable is the last of its word)

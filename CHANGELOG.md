@@ -6,6 +6,44 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/),
 with simple date-based entries. The app is plain HTML/CSS/vanilla JavaScript with
 no build step and no dependencies.
 
+## [2.1.5] - 2026-11-29
+
+**VIRGIL, "RELEASE 8" BROUGHT FORWARD (the user, urgent): THE AENEID BEGINS, BOOK I.** 6 new excerpts; bank 744
+-> **750**; Aeneis 1 -> **7** (I 6, III 1). R5, R6 (Georgics II-III, the bees) and the owed Eclogue top-up are still
+to come. The What's New says once that the Aeneid books are covered unevenly on purpose. Cache `?v=289`.
+
+### Added - Aeneis I (6)
+| excerpt | what it is |
+|---|---|
+| vv. 1-11 | the proem: *Arma virumque*, Troy to Rome in one period, *Tantaene animis caelestibus irae?* (the grand style; Ecl. 6's refused "kings and battles") |
+| vv. 12-33 | *Urbs antiqua fuit*: Carthage (Sallust Cat. 10), Juno's grudges, *Tantae molis erat* |
+| vv. 81-101 | the storm and *O terque quaterque beati* (Odyssey V; Georg. I.311-334) |
+| vv. 254-282 | Jupiter's prophecy, 3-30-300, Ilus > Iulus, *imperium sine fine*, *gentem togatam* (Ennius's Ilia; Suetonius on Augustus) |
+| vv. 441-465 | the paintings in Juno's temple, *sunt lacrimae rerum* (ekphrasis; Catullus 64 vv. 50-70) |
+| vv. 613-630 | Dido's welcome, *non ignara mali* (*iactatam* answers the proem's *iactatus*; Catullus 64 vv. 132-153; Hannibal) |
+
+- Range adjusted: 254-279 -> **254-282** (v. 279 ends on *Quin aspera Iuno,*).
+- **Macrons:** the Latin Library prints Aen. I.1-33 macronised. The app prints no vowel lengths, so they are stripped
+  from the passages, and `tools/strip.js` `normalise()` and `tools/check_verses.js` now ignore U+0304 (a diaeresis
+  is kept). Said in the notes.
+- **Emends** (dashes -> brackets, the Eclogue precedent): I.24-28 *Argis-- necdum ... honores.* -> *Argis / (necdum
+  ... honores).*; I.267-268 *additur,--Ilus ... regno,--* -> *additur (Ilus ... regno),*.
+
+### Changed - Advanced settings on the Aeneid
+- `tools/build_scansion.js`: `aeneis-i..xii` -> hypotactic `aen1..aen12`; match window +-4 -> +-10 verses (Book III
+  is ~6 lines off around v. 655); one OVERRIDE, **Aen. I.448**, hypermetric (*nexaeque* elides into v. 449's
+  *aere*; hypotactic's text merges vv. 447-448 and drops the word). **970/970** verses agree (533 Ecl. + 300 Georg.
+  + 137 Aen.); earlier data unchanged.
+- `js/scansion.js`: **half-lines** (fewer than 12 syllables) are read as whole feet plus an incomplete one, type
+  `P`, with no caesurae (Aen. III.661 *solamenque mali*); `.ft-P` grey like the last foot. New rules: *ru-unt*
+  (uu after l/r is v only after a vowel); *Da-na-um* (no *au* before final m); *a-e-nis* (bronze, not *Aeneas*);
+  *Si-mo-en-tis*; *Teucri* with *eu*; *La-vin-ja-que* (consonantal i, Aen. I.2); *dehinc* one syllable (synizesis
+  across h, SYNIZ now takes a length).
+
+### Verification
+- verify 602/0 (6/6 new); check_verses 122/0; check_numbering 292/0; check_metres 301/301; lint_markdown,
+  lint_register, lint_ablatives 0; check_context 0 for 2.1.5; lint_translations: only the 4 older flags.
+
 ## [2.1.4] - 2026-11-25
 
 **VIRGIL, RELEASE 4 OF 13: GEORGICS I.** 7 new excerpts; bank 737 -> **744**; Georgica 7 -> **14** (Book I 7,

@@ -47,7 +47,10 @@ function linesOf(page) {
   if (!pageLines[page]) {
     const file = path.join(CACHE, cacheName(page));
     if (!fs.existsSync(file)) throw new Error('no cached page ' + page + ' - run fetch_sources.js');
-    pageLines[page] = verseLines(applySpeakerTags(fs.readFileSync(file, 'utf8'), file)).filter(v => !v.lacuna).map(v => v.text);
+    // v2.1.5: the Latin Library prints Aeneid I.1-33 with macrons; the app prints
+    // no vowel lengths in its Latin (the Advanced settings show them), so a macron
+    // is not a difference in the text.
+    pageLines[page] = verseLines(applySpeakerTags(fs.readFileSync(file, 'utf8'), file)).filter(v => !v.lacuna).map(v => v.text.normalize('NFD').replace(/̄/g, '').normalize('NFC'));
   }
   return pageLines[page];
 }
