@@ -12,7 +12,7 @@
 
   var VERSIONS = [
     {
-      v: '2.1.5', date: '29/11/2026', time: '00:00', tz: 'CET',
+      v: '2.1.5', date: '29/11/2026', time: '21:30', tz: 'CET',
       en: {
         added: [
           'THE AENEID BEGINS! "Arma virumque cano": six new excerpts from Book I take you from the most famous opening in Latin to Dido\'s first words to Aeneas. The Aeneid gets forty excerpts in the end. Its books are covered unevenly on purpose: Books V, VIII, X and XI are not weak, just less memorable than I, II, IV, VI, IX and XII, which carry the great episodes, so a book with one excerpt is not an oversight.',
