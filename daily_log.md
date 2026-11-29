@@ -1850,3 +1850,21 @@ A refinement day for the Advanced settings: two follow-ups to v2.1.4 made the ac
 Both follow-ups stay inside v2.1.4, with CHANGELOG, PROGRESS and the cache strings on every page updated.
 
 **Progress:** App at **v2.1.4**, bank 744, cache `?v=288`. Virgil releases 1-4 and 7 are done (Bucolica 30, Georgica 14), with scansion, caesuras and the corrected synaloephas live on every Virgil excerpt. Release 5 (Georgics II and the Book III proem, *amor* and winter) is next.
+
+---
+
+## 2026-11-29
+
+*(End-of-day log, 23:55.)*
+
+The *Aeneid* begins: one release, v2.1.5, brought Book I forward at the user's urgent request, with the scansion feature extended to every Aeneid excerpt.
+
+**v2.1.5 -- Virgil release 8 brought forward: Aeneid I (21:30, `e9f2f90`).** Six excerpts: the proem (vv. 1-11), Carthage and Juno's grudges (12-33), the storm (81-101), Jupiter's prophecy (254-282, extended by three verses because v. 279 stops mid-sentence), the paintings in Juno's temple with *sunt lacrimae rerum* (441-465) and Dido's welcome (613-630). Bank 744 -> 750; the *Aeneis* goes from 1 excerpt to 7. The What's New says once that the Aeneid's books are covered unevenly on purpose. Built from new `batch/verg2105_*` files. Cache `?v=289`. The docs commit `5dee438` set the release time (29/11/2026, 21:30 CET).
+
+**The Latin.** The Latin Library prints Aen. I.1-33 with macrons; the app prints no vowel lengths, so they are stripped, and `tools/strip.js` and `tools/check_verses.js` now ignore them. Two declared emends turn dash parentheses into brackets (I.24-28 and I.267-268).
+
+**Advanced settings on the Aeneid (same release).** `tools/build_scansion.js` maps *aeneis-i..xii* to hypotactic's aen1..aen12 and widens its match window from 4 to 10 verses either way; Aen. I.448, a hypermetric verse missing from hypotactic, was scanned by hand. `js/scansion.js` now reads half-lines (Aen. III.661) as whole feet plus an incomplete one, with no caesura, and gains rules for *ru-unt*, *Da-na-um*, *a-e-nis*, *Si-mo-en-tis*, *Teucri*, *La-vin-ja-que* and one-syllable *dehinc*. `js/scansion-data.js` regenerated: 970/970 verses agree, the earlier data unchanged.
+
+**Verification.** verify 602/0, check_verses 122/0, check_numbering 292/0, check_metres 301/301; the markdown, register and ablative lints and check_context are at 0, and lint_translations shows only the four older flags.
+
+**Progress:** App at **v2.1.5**, bank 750, cache `?v=289`. Virgil releases 1-4 and 7 are done and the Aeneid is open with Book I (Bucolica 30, Georgica 14, Aeneis 7); scansion is live on all 970 verses. Releases 5-6 (Georgics II-III and the bees) and the Eclogue top-up are still to come.
