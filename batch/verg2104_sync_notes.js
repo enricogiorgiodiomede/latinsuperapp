@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const P = path.join(__dirname, '..', 'js', 'fragments.js');
 const SLUG = 'publius-vergilius-maro';
-const FIELDS = ['description', 'descriptionIt', 'analysis', 'analysisIt'];
+const FIELDS = ['description', 'descriptionIt', 'analysis', 'analysisIt', 'english', 'italian']; // translations too, from v2.1.6
 
 const src = fs.readFileSync(P, 'utf8').replace(/\r\n/g, '\n');
 const headMark = '  var AUTHORS = ', tailMark = '\n\n  global.PracticeBank';

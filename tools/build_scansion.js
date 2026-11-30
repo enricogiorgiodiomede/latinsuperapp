@@ -49,17 +49,6 @@ if (!HYP_DIR) throw new Error('usage: build_scansion.js <hypotactic dir> [--writ
 // Hand-settled verses: workId -> verse -> codes (one per syllable of OUR text),
 // each with the reason. Filled from the mismatches the run reports.
 const OVERRIDES = {
-  'georgica-i': {
-    // hiatus: Atho aut, the long o of the Greek accusative shortened before a vowel
-    // (correptio), not elided; hypotactic marks it short without a hiatus flag.
-    332: { codes: 'LSSLSSLLLSSLSSLL' }
-  },
-  'aeneis-i': {
-    // hypotactic's text merges vv. 447-448 and drops nexaeque. V. 448 is
-    // HYPERMETRIC: its last syllable, -que, elides into aere at the start of v. 449.
-    // ae-re-a | cui gra-di | bus sur | ge-bant | li-mi-na | nex-ae (que).
-    448: { codes: 'LSSLSSLLLLLSSLLE' }
-  },
   'georgica-iv': {
     // hypotactic's text of Book IV leaves out v. 563, the poet's signature line;
     // scanned by hand: Il-lo | Ver-gi-li | um me | tem-po-re | dul-cis a | le-bat.
@@ -77,7 +66,10 @@ function norm(s) {
 
 function readHyp(page) {
   const html = fs.readFileSync(path.join(HYP_DIR, page + '.html'), 'utf8');
-  const parts = html.split('<div class="line">').slice(1);
+  // Every verse div, whatever its extra class: "line hypermetric", "line halfline"
+  // and "line selected" exist too. Matching only class="line" skipped them silently
+  // and shifted the numbering (found in v2.1.6).
+  const parts = html.split(/<div class="line[^"]*"[^>]*>/).slice(1);
   return parts.map(p => {
     p = p.split('</div>')[0];
     const words = [];
@@ -120,7 +112,12 @@ function hypPage(id) {
 }
 
 const out = {};
-let ok = 0, bad = 0, total = 0;
+let ok = 0, bad = 0, total = 0, byHand = 0;
+const hypermetric = [];
+// Hiatus the scanned text marks by its lengths alone, without a hiatus flag: the
+// engine would elide, the verse does not. Compared like any other verse.
+const HIATUS = { 'georgica-i 332': 'Atho aut', 'aeneis-iv 667': 'femineo ululatu' };
+const variants = []; // matched to a verse spelt differently: printed, to be read by a person
 const problems = [];
 
 for (const work of V.works) {
@@ -141,7 +138,7 @@ for (const work of V.works) {
       if (OVERRIDES[work.id] && OVERRIDES[work.id][verse]) {
         const c = OVERRIDES[work.id][verse].codes;
         if (c.length !== ours.length || !Scansion.hexFeet(c)) { bad++; problems.push(key + ': OVERRIDE does not fit (' + c.length + ' codes, ' + ours.length + ' syllables)'); return; }
-        out[work.id][verse] = c; ok++; return;
+        out[work.id][verse] = c; ok++; byHand++; return;
       }
       // find the hypotactic verse: same number first, then nearby
       const want = norm(text);
@@ -149,13 +146,13 @@ for (const work of V.works) {
       let note = '';
       if (!h || h.text !== want) {
         // the same letters nearby, else the nearby verse most like ours (spelling variants)
-        let near = hyp.findIndex((x, k) => Math.abs(k - (verse - 1)) <= 10 && x.text === want);
+        let near = hyp.findIndex((x, k) => Math.abs(k - (verse - 1)) <= 4 && x.text === want);
         if (near < 0) {
           let best = -1, bestScore = 0;
-          hyp.forEach((x, k) => { if (Math.abs(k - (verse - 1)) <= 10) { const sc = similarity(x.text, want); if (sc > bestScore) { bestScore = sc; best = k; } } });
+          hyp.forEach((x, k) => { if (Math.abs(k - (verse - 1)) <= 4) { const sc = similarity(x.text, want); if (sc > bestScore) { bestScore = sc; best = k; } } });
           if (bestScore >= 0.8) near = best;
         }
-        if (near >= 0) h = hyp[near];
+        if (near >= 0) { h = hyp[near]; if (h.text !== want) variants.push(key + '\n    ours ' + want + '\n    hyp  ' + h.text); }
         else note = ' [TEXT DIFFERS: ' + (h ? h.flat.map(s => s.txt).join('') : '-') + ']';
       }
       if (!h) { bad++; problems.push(key + ': no scanned verse'); return; }
@@ -174,8 +171,12 @@ for (const work of V.works) {
       ours.forEach((s, k) => {
         const c = codes.charAt(k);
         const hcls = h.flat[k].cls;
-        if (s.elided && c !== 'E' && !/hiatus/.test(hcls)) clash.push(s.text + ': engine elides, scan has ' + c);
-        if (!s.elided && c === 'E') clash.push(s.text + ': scan elides, engine does not');
+        if (s.elided && c !== 'E' && !/hiatus/.test(hcls) && !HIATUS[key]) clash.push(s.text + ': engine elides, scan has ' + c);
+        // the last syllable of a HYPERMETRIC verse elides into the next line (Aen. I.448,
+        // IV.629): accepted only there, and only for a final vowel or vowel + m
+        const hyper = k === ours.length - 1 && c === 'E' && (s.info.endsInVowel || s.info.endsInM);
+        if (hyper) hypermetric.push(key);
+        if (!s.elided && c === 'E' && !hyper) clash.push(s.text + ': scan elides, engine does not');
         // a long vowel or diphthong left unelided before a vowel may be shortened (semihiatus, correptio)
         if (s.pos === 'L' && c === 'S' && !/hiatus/.test(hcls)) clash.push(s.text + ': long by position/diphthong, scan short');
       });
@@ -195,7 +196,9 @@ for (const work of V.works) {
 }
 
 console.log(problems.join('\n'));
-console.log('\n' + total + ' verses: ' + ok + ' scanned, ' + bad + ' to settle');
+if (hypermetric.length) console.log('\nHypermetric: ' + hypermetric.join(', '));
+if (variants.length) console.log('\nMatched to a verse spelt differently (' + variants.length + '), read each one:\n' + variants.join('\n'));
+console.log('\n' + total + ' verses: ' + (ok - byHand) + ' compared and agreeing, ' + byHand + ' scanned by hand (OVERRIDES), ' + bad + ' to settle');
 
 if (WRITE) {
   if (bad) { console.error('Not written: settle the verses above first.'); process.exit(1); }

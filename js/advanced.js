@@ -83,8 +83,8 @@
       if (tok.sep != null) {
         var sep = esc(tok.sep);
         if (pendingCaes) {
-          sep = sep.replace(/(\s*)$/, '<span class="sc-caes' + (pendingCaes.main ? ' is-main' : '') + '" title="' +
-            esc(t('adv.caes.' + pendingCaes.kind)) + '">' + (pendingCaes.main ? '‖' : '|') + '</span>$1');
+          sep = sep.replace(/^(\S*)/, '$1<span class="sc-caes' + (pendingCaes.main ? ' is-main' : '') + '" title="' +
+            esc(t('adv.caes.' + pendingCaes.kind)) + '">' + (pendingCaes.main ? '‖' : '|') + '</span>');
           pendingCaes = null;
         }
         if (pendingSyn) { sep = sep.replace(/\s+$/, '<span class="sc-tie">‿</span>'); pendingSyn = false; }
@@ -137,7 +137,7 @@
       if (tok.sep != null) {
         // keep the punctuation, drop quotes and brackets, mark a caesura (v2.1.4
         // follow-up: the pauses belong to the reading too) and tie a synaloepha
-        var sep = esc(tok.sep.replace(/["“”()]/g, ''));
+        var sep = esc(tok.sep.replace(/["“”'‘’()]/g, '').replace(/\s+/g, ' '));
         if (caes) {
           sep = sep.replace(/\s*$/, '') + ' <span class="rd-caes' + (caes.main ? ' is-main' : '') + '" title="' +
             esc(t('adv.caes.' + caes.kind)) + '">' + (caes.main ? '‖' : '|') + '</span>' + (tie ? '' : ' ');

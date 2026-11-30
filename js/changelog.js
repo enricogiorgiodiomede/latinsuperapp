@@ -12,6 +12,47 @@
 
   var VERSIONS = [
     {
+      v: '2.1.6', date: '30/11/2026', time: '00:00', tz: 'CET',
+      en: {
+        added: [
+          'DIDO. The most famous tragedy in Latin poetry is here: six new excerpts from Book IV of the Aeneid, from the first line to the last, with Advanced settings on every one.',
+          'AGNOSCO VETERIS VESTIGIA FLAMMAE: a queen who cannot sleep, an oath to a dead husband, and the line Dante translated word for word when Beatrice appeared.',
+          'RUMOUR: a monster with an eye, a tongue and an ear under every feather, who mixes true and false and moves the fate of Rome with a piece of gossip.',
+          'PERFIDE: Dido faces the man who was leaving in secret. Rage, prayers, shame, and at the end a tiny Aeneas who was never born.',
+          'EXORIARE ALIQUIS: the curse. May an avenger rise from my bones: every Roman reader knew his name was Hannibal. Even the verse overflows with hatred, one syllable too long.',
+          'THE SUICIDE OF DIDO, whole (vv. 642-671): the sword, the four-line epitaph, "vixi", "sic, sic iuvat ire sub umbras", and a city that wails as if it were already burning.',
+          'IRIS: a rainbow after the fire. The goddess cuts the lock of hair, and life withdraws into the winds.'
+        ],
+        changed: [
+          'Notes and translations corrected: we re-read Eclogue 7, Georgics I and Aeneid I against the Latin and fixed what was wrong, such as a few misnamed figures of speech, a line of Georgics I that said "he too often warns", and Corydon, who does not swear by the thyme of Hybla but calls Galatea sweeter than it.',
+          'Syllables are divided better in the readings: in-hi-ans, ad-huc, per-hi-bent, sub-li-mem, ad-lo-qui-tur.',
+          'The What\'s New of 2.1.5 said that the half-line Aeneid III.661 stops after three feet: it stops at the start of the third.'
+        ],
+        deleted: [
+          'Nothing was deleted.'
+        ]
+      },
+      it: {
+        added: [
+          'DIDONE. È arrivata la tragedia più famosa della poesia latina: sei nuovi estratti dal libro IV dell\'Eneide, dal primo verso all\'ultimo, tutti con le Impostazioni avanzate.',
+          'AGNOSCO VETERIS VESTIGIA FLAMMAE: una regina che non dorme, un giuramento a un marito morto, e il verso che Dante tradusse parola per parola quando apparve Beatrice.',
+          'LA FAMA: un mostro con un occhio, una lingua e un orecchio sotto ogni penna, che mescola vero e falso e muove il destino di Roma con un pettegolezzo.',
+          'PERFIDE: Didone affronta l\'uomo che partiva in segreto. Rabbia, preghiere, vergogna, e alla fine un piccolo Enea mai nato.',
+          'EXORIARE ALIQUIS: la maledizione. Dalle mie ossa sorga un vendicatore: ogni lettore romano sapeva che si chiamava Annibale. Anche il verso trabocca d\'odio, lungo una sillaba di troppo.',
+          'IL SUICIDIO DI DIDONE, intero (vv. 642-671): la spada, l\'epitaffio di quattro versi, "vixi", "sic, sic iuvat ire sub umbras", e una città che geme come se già bruciasse.',
+          'IRIDE: un arcobaleno dopo il fuoco. La dea recide il capello, e la vita si ritira nei venti.'
+        ],
+        changed: [
+          'Note e traduzioni corrette: abbiamo riletto l\'Egloga 7, le Georgiche I e l\'Eneide I sul latino e sistemato ciò che era sbagliato, come alcune figure retoriche con il nome errato, un verso inglese delle Georgiche I, e Coridone, che non giura sul timo di Ibla ma chiama Galatea più dolce di esso.',
+          'Le sillabe sono divise meglio nelle letture: in-hi-ans, ad-huc, per-hi-bent, sub-li-mem, ad-lo-qui-tur.',
+          'Le novità della 2.1.5 dicevano che il mezzo verso Eneide III.661 si ferma dopo tre piedi: si ferma all\'inizio del terzo.'
+        ],
+        deleted: [
+          'Non è stato eliminato nulla.'
+        ]
+      }
+    },
+    {
       v: '2.1.5', date: '29/11/2026', time: '21:30', tz: 'CET',
       en: {
         added: [

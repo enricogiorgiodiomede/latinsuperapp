@@ -181,6 +181,16 @@ Suetonius Aug. 40 (*gentem togatam*), Catullus 64 vv. 50-70 (ekphrasis) and vv. 
 HYPERMETRIC (OVERRIDE, *-que* E); Aen. III.661 is a HALF-LINE (engine: < 12 syllables = partial feet, type P, no
 caesurae); new rules listed in CHANGELOG [2.1.5]. 970/970.
 
+**v2.1.6 record (Aeneid IV, brought forward 30/11/2026; the user: the last jump, no time for notes yet):** vv. 1-29,
+173-197, 305-330, 607-629, 642-671 (the suicide; plan 642-666), 688-705. No emends. Owed: Polydorus (III.22-48),
+Palinurus (V.835-861), the user's notes. Cross-links: Lucretius IV.1058-1078, Catullus 64 vv. 132-153 and 186-201,
+Ecl. 2 and 10, Aen. I (all), Aen. III.655-665 (*monstrum horrendum*), Dante Purg. XXX.48 and Inf. V.61-62, Sophocles's
+Ajax, Euripides's Alcestis, Cleopatra (Aen. VIII.709), Servius. **CORRECTIONS to the records above:** hypotactic does
+NOT drop *nexaeque* (Aen. I.448) and its Book III is not misnumbered: our parser skipped div classes; I.332 is no
+longer an override. Lessons: never conclude from truncated output; print compared and hand-settled verses apart; run
+`node tools/audit_scansion.js` after every build; do the translation-accuracy pass BEFORE releasing; read the console
+before saying there are no errors; fetch with plain curl (no browser User-Agent).
+
 **OWED, LATER (the user, 25/11/2026): Eclogues 2, 6, 7 and 8 are "undercooked" at two excerpts each; give each AT
 LEAST ONE MORE excerpt.** Do it together with the notes top-up (the user's notes on Ecl. 8, 9, 10 are still to
 come). That takes the Bucolica from 30 to at least 34 (the plan's 100 becomes at least 104 unless the user says

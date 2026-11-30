@@ -10,10 +10,10 @@ Repo: `github.com/enricogiorgiodiomede/latinsuperapp` (branch `main`).
 
 ## >>> THE MAIN JOB (the user, 2026-11-20): VIRGIL TO 100 <<<
 
-**Where the app stands:** v2.1.5 (cache `?v=289`), bank 750, verify 602/0. Augustus' Age live since v2.0.0. **Advanced settings** (metre marks + accentual/quantitative readings, caesuras in the readings, synaloephas drop only vowel (+ m)) live on all 30 Eclogue, 14 Georgics and 7 Aeneid excerpts (970 verses): js/advanced.js, js/scansion.js, js/scansion-data.js (built by tools/build_scansion.js, checked against hypotactic.com).
-**Virgil: Releases 1, 2, 3, 4, 7 and 8 done** (R4 = Georgics I in v2.1.4; R8 = Aeneid I, brought forward by the user, in v2.1.5) (Eclogues 1-10: **the Bucolica complete at 30** in v2.1.3; Georgics IV's Aristaeus/Orpheus/signature brought forward in v2.1.2 for the user's class).
+**Where the app stands:** v2.1.6 (cache `?v=290`), bank 756, verify 608/0. Augustus' Age live since v2.0.0. **Advanced settings** (metre marks + accentual/quantitative readings, caesuras in the readings, synaloephas drop only vowel (+ m)) live on all 30 Eclogue, 14 Georgics and 13 Aeneid excerpts (1121 verses; check with tools/audit_scansion.js): js/advanced.js, js/scansion.js, js/scansion-data.js (built by tools/build_scansion.js, checked against hypotactic.com).
+**Virgil: Releases 1, 2, 3, 4, 7 and 8 done** (R4 = Georgics I in v2.1.4; R8 = Aeneid I in v2.1.5 and Aeneid IV in v2.1.6, both brought forward by the user) (Eclogues 1-10: **the Bucolica complete at 30** in v2.1.3; Georgics IV's Aristaeus/Orpheus/signature brought forward in v2.1.2 for the user's class).
 The plan, with every verse range and the release table: `C:\Users\enric\.claude\plans\now-let-s-plan-the-breezy-dragonfly.md`;
-the running record: practice_fragments_reference.md, "Virgil". **Next:** ask the user: R9 (Aeneid II) may come next while the Aeneid is urgent, or R5 (Georgics II + III); R8's Polydorus (Aen. III.22-48) was not in v2.1.5. Version numbers are the user's.
+the running record: practice_fragments_reference.md, "Virgil". **Next:** ask the user: the user said the Aeneid IV jump was the last one, so R5 (Georgics II + III) is the plan's next; still owed from R8/R10: Polydorus (Aen. III.22-48) and Palinurus (Aen. V.835-861). Version numbers are the user's.
 
 **Deferred, on the list:** the user's notes on the Virgil excerpts (they are starting to study Virgil; fold in when
 sent; Ecl. 8, 9, 10 still unreviewed). **Eclogues 2, 6, 7 and 8 need at least one more excerpt each** (the user,

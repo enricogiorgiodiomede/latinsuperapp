@@ -6,6 +6,46 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/),
 with simple date-based entries. The app is plain HTML/CSS/vanilla JavaScript with
 no build step and no dependencies.
 
+## [2.1.6] - 2026-11-30
+
+**VIRGIL, AENEID IV BROUGHT FORWARD (the user, urgent request): DIDO.** 6 new excerpts; bank 750 -> **756**; Aeneis
+7 -> **13** (I 6, III 1, IV 6). Aeneid V's Palinurus (same planned release) not included. Cache `?v=290`.
+
+### Added - Aeneis IV (6)
+vv. 1-29 (*agnosco veteris vestigia flammae*; Lucretius IV.1058-1078; Dante Purg. XXX.48), 173-197 (*Fama*), 305-330
+(*perfide*; Catullus 64 vv. 132-153), 607-629 (the curse; Catullus 64 vv. 186-201; Hannibal), **642-671** (the suicide;
+the plan had 642-666, extended at the user's request to the end of the simile), 688-705 (Iris). No emends.
+
+### Fixed - the scansion tool
+- **`readHyp` read only `<div class="line">`** and silently skipped verses tagged `line hypermetric`, `line halfline`
+  and `line selected`. That was the cause of "Book III ~6 lines off" in [2.1.5], and the statement there that hypotactic
+  drops *nexaeque* (Aen. I.448) is **WRONG**: it was read from output cut at 70 characters. The override for I.448 and
+  the +-10 window are gone. Georg. IV.563 really is absent from the page and stays the only hand-scanned verse.
+- The counts in [2.1.4] and [2.1.5] ("833/833", "970/970 agree") included 2 and 3 hand-scanned verses. The tool now
+  prints compared / by hand / to settle separately, and lists every match with a different spelling (20, all read: none
+  affects the scansion). Now: **1121 verses, 1120 compared and agreeing, 1 by hand**; 0 earlier codes changed.
+- Georg. I.332 and Aen. IV.667 (hiatus without a flag) are in `HIATUS` and compared; hypermetric last syllables accepted.
+- **New `tools/audit_scansion.js`**: checks every verse as drawn (feet, one main caesura at a word end, the exact letters
+  every elision drops, *h*, prodelision). 472 elisions, 0 problems.
+- `js/scansion.js`: in-hi-ans, ad-huc, per-hi-bent, post-hac; ad-lo-, sub-li-, ob-la-; Coe-o; I-ar-bas.
+
+- `js/advanced.js`: a caesura next to an opening quote is drawn before it (*ait. | 'sic*, Aen. IV.660), and the readings
+  drop single quotes like double ones. Browser: the six excerpts with every option on, EN and IT, desktop and
+  375px, console read (no errors).
+
+### Fixed - notes and translations
+- 47 replacements by `batch/verg2106_fix_notes.js` (Ecl. 6-7, Georgics I, Aeneid I, EN + IT): wrong figures (chiasmus
+  for synchysis / anaphora / polyptoton), *terra tremit* called spondaic, Corydon "swearing" by Hybla's thyme, Varro
+  as Virgil's "old friend", unsupported manuscript claims, a "Perseus slip" that was our own comparison, Lucretius's
+  words overstated, the Trojans "in sight of Italy".
+- The translation-accuracy pass skipped in 2.1.4 and 2.1.5 done: 5 lines changed (Georg. I.464, 466 EN + IT; Aen.
+  I.628-629 EN).
+- The hypotactic pages of 2.1.4 and 2.1.5 had been fetched with a browser User-Agent; fetch them with plain curl.
+
+### Verification
+- verify 608/0 (6/6 new); check_verses 128/0; check_numbering 298/0; check_metres 307/307; lint_markdown,
+  lint_register, lint_ablatives 0; check_context 0 for 2.1.3-2.1.6; lint_translations: only the 4 older flags.
+
 ## [2.1.5] - 2026-11-29
 
 **VIRGIL, "RELEASE 8" BROUGHT FORWARD (the user, urgent): THE AENEID BEGINS, BOOK I.** 6 new excerpts; bank 744

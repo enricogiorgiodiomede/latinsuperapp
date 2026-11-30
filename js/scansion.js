@@ -24,7 +24,7 @@
   var LIQUID = { l: 1, r: 1 };
 
   // Words whose initial i + vowel is a VOWEL (Greek names), not a consonant.
-  var INITIAL_I_VOWEL = /^(iol|iul|iacch|ion|ia$)/;
+  var INITIAL_I_VOWEL = /^(iol|iul|iacch|iarb|ion|ia$)/;
   // Greek words whose i between vowels is a VOWEL (A-che-lo-i-a, Pe-ne-i-a, Ple-i-a-des), v2.1.4.
   var GREEK_I = /^(acheloi|penei|rhodopei|pleia)/;
   // A prefix + consonantal i: per-iu-ri-a, con-iu-gi-um, ob-iec-tam (v2.1.4 adds per and -iec).
@@ -34,7 +34,7 @@
   // Words where u after l/r before a vowel is a vowel (vo-lu-it), not v.
   var LU_VOWEL = /^(uol|vol|mal|nol|mer|col|al|val|dol|tim|hor)u(i|it|isti|imus|istis|erunt|ere|eram|erat|isse|isset|issem)$/;
   // ae / oe that are NOT diphthongs.
-  var NOT_DIPH = /^(poe[mt]|coe[gior]|phaeth|danae|pasipha[eë]|aeri[aeiou]|simoe|aen(?:us|a|um|i|o|is|os|as|ae)$)/; // v2.1.5: Si-mo-en-tis; a-e-nis (bronze), not Aeneas
+  var NOT_DIPH = /^(poe[mt]|coe[gir]|phaeth|danae|pasipha[eë]|aeri[aeiou]|simoe|aen(?:us|a|um|i|o|is|os|as|ae)$)/; // v2.1.5: Si-mo-en-tis; a-e-nis (bronze), not Aeneas
   // Words where eu / ui is one syllable.
   var EU_DIPH = /^(heu|eheu|ceu|neu|seu|orpheus|orpheu|peleus|theseus|nereus|tereus|prometheus)$/;
   // Greek eu at the start of a word is one syllable (Eu-ry-di-ce, Eu-phra-tes, Eu-me-ni-des),
@@ -114,7 +114,7 @@
       if (c === 'q' && nx === 'u') { out.push({ t: 'C', s: i, e: i + 2, w: 1, q: 'qu' }); i += 2; continue; }
       if (c === 'g' && nx === 'u' && lw.charAt(i - 1) === 'n' && isVowelChar(nx2)) { out.push({ t: 'C', s: i, e: i + 2, w: 1, q: 'gu' }); i += 2; continue; }
       if (c === 's' && nx === 'u' && /^su(av|ad|esc|et)/.test(lw.slice(i)) && (i === 0 || /^(in|con|man|per|as|ad)$/.test(lw.slice(0, i)))) { out.push({ t: 'C', s: i, e: i + 1, w: 1 }); out.push({ t: 'C', s: i + 1, e: i + 2, w: 1, cons: 'u' }); i += 2; continue; }
-      if ((c === 'c' || c === 'p' || c === 't' || c === 'r' || c === 'k') && nx === 'h') { out.push({ t: 'C', s: i, e: i + 2, w: 1, dg: c + 'h' }); i += 2; continue; }
+      if ((c === 'c' || c === 'p' || c === 't' || c === 'r' || c === 'k') && nx === 'h' && !(i === 2 && /^perh/.test(lw)) && !(i === 3 && /^posth/.test(lw))) { out.push({ t: 'C', s: i, e: i + 2, w: 1, dg: c + 'h' }); i += 2; continue; }
       out.push({ t: 'C', s: i, e: i + 1, w: (c === 'x' || c === 'z') ? 2 : 1 });
       i++;
     }
@@ -146,10 +146,14 @@
         cut = cons[0].s;
         // an h before the consonant? keep it with the onset too
         if (mid[0].t === 'H') cut = mid[0].s;
+        // an h AFTER it opens the next syllable: in-hi-ans, ad-huc, per-hi-bent (v2.1.6)
+        else if (mid[mid.length - 1].t === 'H') cut = mid[mid.length - 1].s;
         // x goes with the next syllable (di-xit) - same rule
       } else {
         var last = cons[cons.length - 1], prev = cons[cons.length - 2];
-        cut = isMCL(lw, prev, last) ? prev.s : last.s;
+        // a prefix keeps its consonant: ad-lo-qui-tur, sub-li-mem, ob-la-ta (v2.1.6)
+        var prefix = k === 0 && /^(ad|ab|ob|sub)[lr]/.test(lw) && last.s === /^(ad|ab|ob|sub)/.exec(lw)[0].length;
+        cut = isMCL(lw, prev, last) && !prefix ? prev.s : last.s;
       }
       cuts.push(cut);
     }
