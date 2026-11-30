@@ -12,7 +12,7 @@
 
   var VERSIONS = [
     {
-      v: '2.1.6', date: '30/11/2026', time: '00:00', tz: 'CET',
+      v: '2.1.6', date: '30/11/2026', time: '01:04', tz: 'CET',
       en: {
         added: [
           'DIDO. The most famous tragedy in Latin poetry is here: six new excerpts from Book IV of the Aeneid, from the first line to the last, with Advanced settings on every one.',
