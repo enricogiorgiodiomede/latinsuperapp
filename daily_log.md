@@ -1868,3 +1868,21 @@ The *Aeneid* begins: one release, v2.1.5, brought Book I forward at the user's u
 **Verification.** verify 602/0, check_verses 122/0, check_numbering 292/0, check_metres 301/301; the markdown, register and ablative lints and check_context are at 0, and lint_translations shows only the four older flags.
 
 **Progress:** App at **v2.1.5**, bank 750, cache `?v=289`. Virgil releases 1-4 and 7 are done and the Aeneid is open with Book I (Bucolica 30, Georgica 14, Aeneis 7); scansion is live on all 970 verses. Releases 5-6 (Georgics II-III and the bees) and the Eclogue top-up are still to come.
+
+---
+
+## 2026-11-30
+
+*(End-of-day log, 23:55.)*
+
+One release, shipped just after midnight: v2.1.6 brought Dido's book forward at the user's urgent request, and put right mistakes left in the scansion tool, the notes and the translations by v2.1.3-2.1.5.
+
+**v2.1.6 -- Virgil: Aeneid IV brought forward (01:04, `c5f46db`).** Six excerpts: *agnosco veteris vestigia flammae* (vv. 1-29), *Fama* (173-197), *perfide* (305-330), the curse (607-629), the suicide (642-671, extended from the planned 666 at the user's request, to the end of the simile) and Iris (688-705). The notes link them to Lucretius IV, Catullus 64 and Dante. No emends. Bank 750 -> 756; the *Aeneis* goes from 7 excerpts to 13 (Book I 6, III 1, IV 6). Palinurus (Aen. V), planned for the same release, is not included. Built from new `batch/verg2106_*` files. Cache `?v=290`. The docs commit `ffe75c9` set the release time (30/11/2026, 01:04 CET).
+
+**Scansion tool corrected.** `tools/build_scansion.js` had been silently skipping hypotactic verses whose div carries an extra class (hypermetric, half-line, selected). So the v2.1.5 statement that Aen. I.448 is missing there was wrong: the parser is fixed, and the I.448 override and the window of 10 verses either way are removed. The earlier counts ("833/833", "970/970 agree") had included 2 and 3 hand-scanned verses; the tool now prints compared and hand-scanned verses apart. The total is 1121 verses, 1120 compared and agreeing and 1 by hand (Georg. IV.563); no earlier code changed. New `tools/audit_scansion.js` checks every verse and elision as drawn (472 elisions, 0 problems). `js/scansion.js` divides several words better, and `js/advanced.js` draws a caesura before an opening quote and drops single quotes from the readings.
+
+**Notes and translations corrected.** `batch/verg2106_fix_notes.js` made 47 replacements, in English and Italian, in the notes of Eclogues 6-7, Georgics I and Aeneid I (misnamed figures, unsupported manuscript claims, overstatements). The translation-accuracy pass skipped in v2.1.4 and v2.1.5 was done: 5 lines changed (Georg. I.464 and 466, Aen. I.628-629).
+
+**Verification.** As recorded in the changelog: verify 608/0, check_verses 128/0, check_numbering 298/0, check_metres 307/307; the markdown, register and ablative lints are at 0, check_context is at 0 for 2.1.3-2.1.6, and lint_translations shows only the four older flags.
+
+**Progress:** App at **v2.1.6**, bank 756, cache `?v=290`. Virgil stands at Bucolica 30, Georgica 14 and Aeneis 13, with scansion live on all 1121 verses. Release 5 (Georgics II-III) is next; Polydorus (Aen. III), Palinurus (Aen. V) and the Eclogue top-up are still owed.
